@@ -1,0 +1,6 @@
+행 x 열: 7409 x 24
+열 이름: Num, Timestamp, Current_J0, Temperature_T0, Current_J1, Temperature_J1, Current_J2, Temperature_J2, Current_J3, Temperature_J3, Current_J4, Temperature_J4, Current_J5, Temperature_J5, Speed_J0, Speed_J1, Speed_J2, Speed_J3, Speed_J4, Speed_J5, Tool_current, cycle, Robot_ProtectiveStop, grip_lost
+결측이 있는 열: Current_J0=46, Temperature_T0=54, Current_J1=54, Temperature_J1=54, Current_J2=54, Temperature_J2=54, Current_J3=54, Temperature_J3=54, Current_J4=54, Temperature_J4=54, Current_J5=54, Temperature_J5=54, Speed_J0=54, Speed_J1=54, Speed_J2=54, Speed_J3=54, Speed_J4=54, Speed_J5=54, Tool_current=54, Robot_ProtectiveStop=54
+정답 grip_lost=1: 243행 / 전체 7409행 = 3.28%
+보호 정지=1: 278행
+cycle 고유값 240개, 행 순서상 사이클 구간 249개 (번호가 중간에 다시 시작됨)
