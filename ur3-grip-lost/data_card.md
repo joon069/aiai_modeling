@@ -65,8 +65,14 @@ Test의 파지 상실이 29행(사이클 9개)뿐이라 Test 점수는 많이 �
   전체 열의 차이는 `reports/03_feature_diff_train.csv`.
 
 ## 준영이 검사할 것 (2차시 학생 확인 항목)
-- [ ] 결측 채우기·표준화가 Pipeline 안에 있어 Train에서만 기준값을 구하는지 (`src/common.py`의 `make_pipeline`)
-- [ ] 정답을 미리 알려 주는 열이 입력에 없는지 (위 '뺀 열' 목록과 FEATURES 비교)
-- [ ] **온도 열 문제**: Train에서는 온도가 32→43°C로 변하지만 Valid는 전부 43.0~43.2°C다.
+- [x] 결측 채우기·표준화가 Pipeline 안에 있어 Train에서만 기준값을 구하는지 (`src/common.py`의 `make_pipeline`)
+      → 통과. SimpleImputer·StandardScaler가 모델과 한 Pipeline으로 묶여 있고, 04·05·05b·06 스크립트 모두 Train으로만 fit한다.
+- [x] 정답을 미리 알려 주는 열이 입력에 없는지 (위 '뺀 열' 목록과 FEATURES 비교)
+      → 통과. FEATURES 19개에 Num, Timestamp, cycle, cycle_id, Robot_ProtectiveStop, grip_lost가 하나도 없다.
+- [x] **온도 열 문제**: Train에서는 온도가 32→43°C로 변하지만 Valid는 전부 43.0~43.2°C다.
       온도가 '파지 상실의 원인'인지 '로봇이 아직 덜 데워진 이른 시간'을 대신 알려 주는 값인지 판단하고, 넣을지 뺄지 정한다.
-- [ ] test.csv를 읽는 코드가 06_final_test.py 한 곳뿐인지
+      → 준영 판단: 넣은/뺀 버전을 Valid로 비교(랜덤포레스트 0.242 대 0.561)하고, '이른 시간대'를 대신 알려 줄 수 있어 최종 모델에서 뺐다.
+- [x] test.csv를 읽는 코드가 06_final_test.py 한 곳뿐인지
+      → 통과. `pd.read_csv`로 test.csv를 읽는 곳은 `src/06_final_test.py` 48행뿐이다. `common.py`의 test 관련 코드는 읽기를 막는 코드다.
+
+(12/22) 온도 열 외 3개는 준영의 요청으로 Claude가 GitHub에 올라간 코드로 확인했고, 준영이 결과를 함께 봤다.
